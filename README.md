@@ -16,7 +16,7 @@ Requirements
 Role Variables
 --------------
 
-Variables définies dans `defaults/main.yml` (surchargeables) :
+Variables définies dans `defaults/main.yaml` (surchargeables) :
 
 | Variable           | Valeur par défaut | Description                        |
 |--------------------|-------------------|------------------------------------|
@@ -28,9 +28,9 @@ Structure des tâches
 
 | Fichier          | Description                                      |
 |------------------|--------------------------------------------------|
-| `install.yml`    | Installe Docker, k3d et kubectl si absents       |
-| `cluster.yml`    | Crée le cluster et récupère le kubeconfig        |
-| `deploy.yml`     | Génère le manifest K8s, applique et vérifie      |
+| `install.yaml`    | Installe Docker, k3d et kubectl si absents       |
+| `cluster.yaml`    | Crée le cluster et récupère le kubeconfig        |
+| `deploy.yaml`     | Génère le manifest K8s, applique et vérifie      |
 
 Personnaliser la page HTML
 --------------------------
