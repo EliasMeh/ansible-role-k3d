@@ -2,10 +2,10 @@
 # tasks file for ansible-role-k3d
 
 - name: Installation des outils (docker, k3d, kubectl)
-  ansible.builtin.include_tasks: install.yml
+  ansible.builtin.include_tasks: install.yaml
 
 - name: Création et configuration du cluster k3d
-  ansible.builtin.include_tasks: cluster.yml
+  ansible.builtin.include_tasks: cluster.yaml
 
 - name: Déploiement de l'application NGINX
-  ansible.builtin.include_tasks: deploy.yml
+  ansible.builtin.include_tasks: deploy.yaml
