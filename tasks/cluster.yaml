@@ -15,10 +15,18 @@
     --wait
   when: k3d_cluster_name not in cluster_list.stdout
 
-- name: Récupérer le kubeconfig
-  ansible.builtin.shell: k3d kubeconfig merge {{ k3d_cluster_name }} --kubeconfig-switch-context
+- name: Créer le répertoire .kube
+  ansible.builtin.file:
+    path: /root/.kube
+    state: directory
+    mode: '0700'
+
+- name: Récupérer le kubeconfig dans ~/.kube/config
+  ansible.builtin.shell: k3d kubeconfig get {{ k3d_cluster_name }} > /root/.kube/config
   changed_when: true
 
 - name: Attendre que les nœuds soient prêts
   ansible.builtin.command: kubectl wait --for=condition=Ready nodes --all --timeout=120s
+  environment:
+    KUBECONFIG: /root/.kube/config
   changed_when: false

@@ -60,15 +60,21 @@
 
 - name: Appliquer le manifest nginx.yaml
   ansible.builtin.command: kubectl apply -f /tmp/nginx.yaml
+  environment:
+    KUBECONFIG: /root/.kube/config
 
 - name: Attendre que le pod NGINX soit prêt
   ansible.builtin.command: >
     kubectl rollout status deployment/nginx-deployment
     --namespace default --timeout=120s
+  environment:
+    KUBECONFIG: /root/.kube/config
   changed_when: false
 
 - name: Récupérer les ressources déployées
   ansible.builtin.command: kubectl get all --namespace default
+  environment:
+    KUBECONFIG: /root/.kube/config
   register: kubectl_output
   changed_when: false
 
